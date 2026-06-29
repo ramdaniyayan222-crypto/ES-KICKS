@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang · Es Kicks</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-ice-cream"></i> Es<span>Kicks</span></div>
+    
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+      <a href="produk.html"><i class="fas fa-shoe-prints"></i> Produk</a>
+      <a href="tentang-kami.html" class="active"><i class="fas fa-store"></i> Tentang</a>
+      <a href="testemoni.html"><i class="fas fa-comment-dots"></i> Testimoni</a>
+      <a href="kontak.html"><i class="fas fa-phone"></i> Kontak</a>
+      <a href="#" id="cartIcon" class="icon-badge"><i class="fas fa-shopping-cart"></i> Cart <span class="badge" id="cartCount">0</span></a>
+      <a href="#" id="loginIcon"><i class="fas fa-user-circle"></i> Login</a>
+      <a href="#" id="profileIcon" style="display:none;"><i class="fas fa-user-cog"></i> Profil</a>
+      <span class="auth-badge" id="userBadge" style="display:none;"><i class="fas fa-check-circle"></i> <span id="userNameDisplay">User</span></span>
+    </div>
+  </nav>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <div class="page-card">
+      <h2><i class="fas fa-store" style="color:#f5c842;"></i> Tentang Es Kicks</h2>
+      <p>Es Kicks adalah toko sepatu second premium yang berbasis di Jakarta. Kami menghadirkan sneakers berkualitas dari berbagai brand seperti Nike, Adidas, Vans, New Balance, Converse, dan lainnya.</p>
+      <p style="margin-top:1rem;">Setiap produk melewati proses kurasi dan pemeriksaan kondisi secara ketat. Kami percaya bahwa sepatu bekas berkualitas tetap layak dipakai dengan gaya terbaik.</p>
+      <p style="margin-top:1rem;"><i class="fas fa-check-circle" style="color:#f5c842;"></i> 100% original · kondisi jelas · harga bersaing</p>
+      
+      <div style="margin-top:2rem; display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:1.5rem;">
+        <div style="text-align:center; background:#f8faff; padding:1.5rem; border-radius:20px;">
+          <i class="fas fa-shoe-prints" style="font-size:2.5rem; color:#f5c842;"></i>
+          <h4 style="margin-top:0.5rem;">100+ Produk</h4>
+          <p style="color:#6b7a8f;">Koleksi lengkap</p>
+        </div>
+        <div style="text-align:center; background:#f8faff; padding:1.5rem; border-radius:20px;">
+          <i class="fas fa-check-circle" style="font-size:2.5rem; color:#f5c842;"></i>
+          <h4 style="margin-top:0.5rem;">100% Original</h4>
+          <p style="color:#6b7a8f;">Garansi keaslian</p>
+        </div>
+        <div style="text-align:center; background:#f8faff; padding:1.5rem; border-radius:20px;">
+          <i class="fas fa-truck" style="font-size:2.5rem; color:#f5c842;"></i>
+          <h4 style="margin-top:0.5rem;">Kirim Cepat</h4>
+          <p style="color:#6b7a8f;">Seluruh Indonesia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP CART + PAYMENT -->
+  <div class="popup-overlay" id="cartPopup">
+    <div class="popup-box">
+      <button class="popup-close" id="closeCartPopup">&times;</button>
+      <h2><i class="fas fa-shopping-cart"></i> Keranjang & Pembayaran</h2>
+      <p class="sub">Review pesanan Anda</p>
+      <div id="cartItems"></div>
+      <div class="cart-total" id="cartTotal">Total: Rp 0</div>
+      <button class="btn" id="checkoutBtn" style="margin-top:1rem;"><i class="fas fa-credit-card"></i> Bayar Sekarang</button>
+      <p style="text-align:center; margin-top:0.8rem; font-size:0.8rem; color:#6b7a8f;">(demo payment — sukses)</p>
+    </div>
+  </div>
+
+  <!-- POPUP LOGIN + REGISTER -->
+  <div class="popup-overlay" id="loginPopup">
+    <div class="popup-box">
+      <button class="popup-close" id="closeLoginPopup">&times;</button>
+      <h2 id="authTitle"><i class="fas fa-user-circle"></i> Login</h2>
+      <p class="sub" id="authSub">Masuk atau daftar akun</p>
+      <form id="authForm">
+        <input type="text" id="authName" placeholder="Nama lengkap" value="">
+        <input type="password" id="authPassword" placeholder="Kata sandi" value="">
+        <button type="submit" class="btn" id="authSubmitBtn"><i class="fas fa-sign-in-alt"></i> Masuk</button>
+      </form>
+      <div class="toggle-link">
+        <span id="toggleText">Belum punya akun?</span> 
+        <a id="toggleAuthMode">Daftar sekarang</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP PROFIL + DASHBOARD -->
+  <div class="popup-overlay" id="profilePopup">
+    <div class="popup-box" style="max-width:500px;">
+      <button class="popup-close" id="closeProfilePopup">&times;</button>
+      <div class="dashboard" style="margin:0; padding:0.5rem 0; box-shadow:none;">
+        <div class="avatar"><i class="fas fa-user"></i></div>
+        <h2 style="text-align:center;">Dashboard</h2>
+        <div class="info">
+          <div class="info-row"><span><i class="fas fa-user"></i> Nama</span> <strong id="profileName">-</strong></div>
+          <div class="info-row"><span><i class="fas fa-envelope"></i> Email</span> <strong id="profileEmail">-</strong></div>
+          <div class="info-row"><span><i class="fas fa-shoe-prints"></i> Sepatu favorit</span> <strong>Nike Dunk Low</strong></div>
+          <div class="info-row"><span><i class="fas fa-box"></i> Total belanja</span> <strong>3 produk</strong></div>
+        </div>
+        <button class="btn" id="logoutBtn" style="background:#e74c3c; color:white; width:100%; margin-top:1.5rem;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <i class="fas fa-ice-cream"></i> Es Kicks · second sneakers <br>
+    <span style="opacity:0.6;">&copy; 2026 · semua brand second</span>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
